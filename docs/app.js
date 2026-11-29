@@ -11,7 +11,7 @@ const GEO = new Map();
 
 const styleOf = (f) => {
   const m = BYID.get(f.properties.id), sel = f.properties.id === state.sel;
-  return { weight: sel ? 3 : state.uf === "BR" ? 0.1 : 0.4, color: sel ? "#0f2747" : "#fff", fillOpacity: 0.85, fillColor: COLORS[m ? verdictOf(m) : "sem_dados"] };
+  return { weight: sel ? 3 : state.uf === "BR" ? 0.1 : 0.4, color: sel ? "#0a0a0a" : "#fff", fillOpacity: 0.85, fillColor: COLORS[m ? verdictOf(m) : "sem_dados"] };
 };
 const verdictOf = (m) => (m.idx === null ? "sem_dados" : m.idx < META.metodologia.critico_cutoff ? "critico" : m.idx < state.cut ? "nao_apto" : "apto");
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

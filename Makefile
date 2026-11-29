@@ -1,4 +1,4 @@
-.PHONY: data fetch build test crap serve shots
+.PHONY: data fetch build test crap serve shots og
 
 UV = uv run
 PY = PYTHONPATH=src $(UV) python
@@ -24,3 +24,6 @@ serve:
 
 shots:   ## prints do site publicado (ou BASE=http://127.0.0.1:8000/)
 	$(UV) python scripts/screenshots.py $(or $(BASE),https://pythonbyte.github.io/lei-responsabilidade-gerencial/) docs/prints
+
+og:      ## imagem de prévia de link (docs/og-image.png), a partir de docs/data e docs/geo
+	$(UV) python scripts/og_image.py

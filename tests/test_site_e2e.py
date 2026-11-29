@@ -84,3 +84,38 @@ def test_given_deep_link_de_uf_when_abre_then_respeita_uf_e_clique_no_mapa(page)
     assert page.locator("#uf").input_value() == "MG"
     assert _map_click_opens_detail(page).endswith("– MG")
     assert page.errors == []
+
+
+def test_given_layout_when_abre_then_so_recorte_e_corte_no_topo_e_filtros_junto_do_ranking(page):
+    page.goto("about:blank")
+    page.goto(page.base, wait_until="networkidle")
+    page.wait_for_selector("#map[data-uf='BR']", timeout=30000)
+    assert page.locator(".controls select, .controls input").evaluate_all("els => els.map(e => e.id)") == ["uf", "cut"]
+    ranking = page.locator("section.panel", has=page.locator("#tbl"))
+    assert ranking.locator("#q").count() == 1 and ranking.locator("#vf").count() == 1
+    page.fill("#q", "Montes Claros")
+    assert "Montes Claros" in page.locator("#tbl tbody tr").first.inner_text()
+    page.fill("#q", "")
+    page.select_option("#vf", "critico")
+    assert page.locator("#tbl tbody tr").first.locator(".badge").inner_text().startswith("Crítico")
+    page.select_option("#vf", "")
+
+
+def test_given_cabecalho_when_renderiza_then_preto_texto_branco_e_borda_amarela_so_embaixo(page):
+    css = page.locator("header.top").evaluate(
+        """e => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.borderBottomColor,
+        s.borderBottomWidth, s.borderTopWidth, getComputedStyle(e.querySelector('a')).color]; }"""
+    )
+    assert css[:4] == ["rgb(10, 10, 10)", "rgb(255, 255, 255)", "rgb(252, 190, 38)", "4px"]
+    assert css[4] == "0px" and css[5] == "rgb(252, 190, 38)"
+
+
+def test_given_pagina_when_le_meta_then_open_graph_e_twitter_card_completos(page):
+    meta = lambda sel: page.locator(f"meta[{sel}]").get_attribute("content")
+    img = "https://pythonbyte.github.io/lei-responsabilidade-gerencial/og-image.png"
+    assert meta('property="og:image"') == img and meta('name="twitter:image"') == img
+    assert (meta('property="og:image:width"'), meta('property="og:image:height"')) == ("1200", "630")
+    assert meta('name="twitter:card"') == "summary_large_image"
+    assert meta('property="og:title"') and meta('property="og:description"')
+    assert page.locator("link[rel=canonical]").get_attribute("href").endswith("/lei-responsabilidade-gerencial/")
+    assert (DOCS / "og-image.png").read_bytes()[16:24] == (1200).to_bytes(4, "big") + (630).to_bytes(4, "big")

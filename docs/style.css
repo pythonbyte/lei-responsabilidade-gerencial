@@ -1,7 +1,7 @@
-:root{--bg:#f6f7f9;--fg:#18202b;--mut:#5b6573;--card:#fff;--line:#e3e6ea;--apto:#1f9d55;--nao_apto:#e0a100;--critico:#d64545;--sem_dados:#9aa3ad;--acc:#1d4ed8}
+:root{--missao-amarelo:#fcbe26;--missao-preto:#0a0a0a;--bg:#f6f7f9;--fg:#18202b;--mut:#5b6573;--card:#fff;--line:#e3e6ea;--apto:#1f9d55;--nao_apto:#e0a100;--critico:#d64545;--sem_dados:#9aa3ad;--acc:#1d4ed8}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
 a{color:var(--acc)}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.top{background:#0f2747;color:#fff;padding:22px 0 18px}.top h1{margin:0 0 6px;font-size:1.6rem}.top a{color:#9cc3ff}.lede{margin:0;max-width:900px;color:#dbe6f5}
+.top{background:var(--missao-preto);color:#fff;padding:22px 0 18px;border-bottom:4px solid var(--missao-amarelo)}.top h1{margin:0 0 6px;font-size:1.6rem}.top a{color:var(--missao-amarelo)}.top a:hover{color:#fff}.lede{margin:0;max-width:900px;color:#e8e8e8}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:16px 0}.controls label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);gap:4px}
 .controls .grow{flex:1;min-width:200px}select,input[type=search]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
@@ -23,3 +23,6 @@ tr.sel{background:#e6eeff}.tablehead{display:flex;justify-content:space-between;
 .fam{font-weight:600;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.foot{color:var(--mut);font-size:.85rem;padding-bottom:30px}
 .doc{max-width:900px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin:18px auto}.doc blockquote{border-left:4px solid var(--line);margin:10px 0;padding:4px 14px;color:#333;background:#fafbfc}
 .doc table td,.doc table th{vertical-align:top}
+.tablefilters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 10px}.tablefilters label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);gap:4px}
+.tablefilters .grow{flex:1;min-width:180px}
+@media(max-width:600px){.controls label,.tablefilters label{flex:1 1 100%}.controls input[type=range]{width:100%}.tablehead{flex-wrap:wrap}}
