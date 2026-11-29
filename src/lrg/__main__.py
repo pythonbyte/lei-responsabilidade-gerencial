@@ -8,7 +8,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from lrg.adapters import sources
+from lrg.adapters import geo, sources
 from lrg.adapters.fetch import UFS, fetch_all
 from lrg.application.build import assess_all, summarize, to_records, uf_percentiles
 from lrg.domain.indicators import DEFAULT_METHODOLOGY, FAMILY_LABELS, INDICATORS, CAPAG_SCALE
@@ -45,11 +45,16 @@ def load_municipalities() -> list[Municipality]:
 
 def minify_geo() -> None:
     GEO_OUT.mkdir(parents=True, exist_ok=True)
+    brasil = []
     for uf in UFS:
         gj = json.loads((GEO_RAW / f"{uf}.geojson").read_text(encoding="utf-8"))
-        for f in gj["features"]:
-            f["properties"] = {"id": f["properties"]["codarea"]}
-        (GEO_OUT / f"{uf}.json").write_text(json.dumps(gj, separators=(",", ":")), encoding="utf-8")
+        _write_geo(GEO_OUT / f"{uf}.json", {**gj, "features": geo.slim(gj)})
+        brasil.append(geo.slim(gj, ndigits=3))
+    _write_geo(GEO_OUT / "BR.json", geo.merge(brasil))
+
+
+def _write_geo(path: Path, gj: dict) -> None:
+    path.write_text(json.dumps(gj, separators=(",", ":")), encoding="utf-8")
 
 
 def build() -> None:

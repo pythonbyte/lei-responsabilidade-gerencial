@@ -6,11 +6,12 @@ const COLORS = { apto: "#1f9d55", nao_apto: "#e0a100", critico: "#d64545", sem_d
 const fmt = (x, d = 1) => (x === null || x === undefined ? "–" : x.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }));
 
 const state = { uf: "MG", q: "", vf: "", cut: 50, sort: "idx", dir: -1, limit: 100, sel: null };
-let ALL = [], META = null, BYID = new Map(), map, layer;
+let ALL = [], META = null, BYID = new Map(), map, layer, mapToken = 0;
+const GEO = new Map();
 
 const styleOf = (f) => {
   const m = BYID.get(f.properties.id), sel = f.properties.id === state.sel;
-  return { weight: sel ? 3 : 0.4, color: sel ? "#0f2747" : "#fff", fillOpacity: 0.85, fillColor: COLORS[m ? verdictOf(m) : "sem_dados"] };
+  return { weight: sel ? 3 : state.uf === "BR" ? 0.1 : 0.4, color: sel ? "#0f2747" : "#fff", fillOpacity: 0.85, fillColor: COLORS[m ? verdictOf(m) : "sem_dados"] };
 };
 const verdictOf = (m) => (m.idx === null ? "sem_dados" : m.idx < META.metodologia.critico_cutoff ? "critico" : m.idx < state.cut ? "nao_apto" : "apto");
 const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -93,17 +94,17 @@ function renderDetail() {
 
 async function renderMap() {
   if (!map) {
-    map = L.map("map", { preferCanvas: true, attributionControl: true });
+    map = L.map("map", { preferCanvas: true, attributionControl: true, zoomSnap: 0.25 });
     map.attributionControl.addAttribution("Malhas municipais: IBGE");
   }
   if (layer) { map.removeLayer(layer); layer = null; }
-  if (state.uf === "BR") {
-    map.setView([-14.5, -52], 4);
-    $("#mapnote").textContent = "Escolha uma UF para ver o mapa municipal.";
-    return;
-  }
-  $("#mapnote").textContent = "Malha municipal IBGE (qualidade mínima). Clique em um município.";
-  const gj = await (await fetch(`geo/${state.uf}.json`)).json();
+  const uf = state.uf, token = ++mapToken;
+  $("#mapnote").textContent = uf === "BR" ? "Carregando a malha dos 5.571 municípios…" : "Carregando mapa…";
+  if (!GEO.has(uf)) GEO.set(uf, fetch(`geo/${uf}.json`).then((r) => { if (!r.ok) throw new Error(`geo/${uf}.json: HTTP ${r.status}`); return r.json(); }));
+  let gj;
+  try { gj = await GEO.get(uf); } catch (e) { GEO.delete(uf); $("#mapnote").textContent = "Não foi possível carregar o mapa."; throw e; }
+  if (token !== mapToken) return;
+  $("#mapnote").textContent = (uf === "BR" ? "Malha municipal IBGE simplificada (Brasil)." : "Malha municipal IBGE (qualidade mínima).") + " Clique em um município.";
   layer = L.geoJSON(gj, {
     style: styleOf,
     onEachFeature: (f, l) => {
@@ -114,6 +115,8 @@ async function renderMap() {
     },
   }).addTo(map);
   map.fitBounds(layer.getBounds());
+  $("#map").dataset.uf = uf;
+  $("#map").dataset.features = gj.features.length;
 }
 
 function select(id) { state.sel = id; writeHash(); renderDetail(); renderTable(); if (layer) layer.setStyle(styleOf); }
@@ -124,8 +127,8 @@ async function init() {
   ALL.forEach((m) => BYID.set(m.id, m));
   readHash();
   const ufSel = $("#uf");
-  ufSel.innerHTML = `<option value="MG">Minas Gerais (destaque)</option><option value="BR">Brasil – todos os municípios</option>` +
-    Object.keys(UF_NAMES).filter((u) => u !== "MG").map((u) => `<option value="${u}">${UF_NAMES[u]}</option>`).join("");
+  ufSel.innerHTML = `<option value="BR">Brasil – todos os municípios</option>` +
+    Object.entries(UF_NAMES).sort((a, b) => a[1].localeCompare(b[1], "pt-BR")).map(([u, n]) => `<option value="${u}">${n}</option>`).join("");
   ufSel.value = state.uf; $("#cut").value = state.cut; $("#cutv").textContent = state.cut;
   ufSel.onchange = () => { state.uf = ufSel.value; state.limit = 100; rerender({ mapToo: true }); };
   $("#q").oninput = (e) => { state.q = e.target.value; renderTable(); };
