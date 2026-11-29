@@ -66,7 +66,7 @@ class TestVeredito:
     @pytest.mark.parametrize(
         ("idx", "esperado"),
         [(None, Verdict.SEM_DADOS), (19.9, Verdict.CRITICO), (20, Verdict.NAO_APTO),
-         (49.9, Verdict.NAO_APTO), (50, Verdict.APTO), (100, Verdict.APTO)],
+         (69.9, Verdict.NAO_APTO), (70, Verdict.APTO), (100, Verdict.APTO)],
     )
     def test_given_indice_when_compara_cortes_then_veredito(self, idx, esperado):
         assert verdict(idx, M) is esperado
@@ -81,6 +81,13 @@ class TestVeredito:
 
 
 class TestMetodologia:
+    def test_given_metodologia_padrao_when_le_cortes_then_apto_70_e_critico_20(self):
+        assert (M.apto_cutoff, M.critico_cutoff) == (70.0, 20.0)
+
+    def test_given_indice_50_when_usa_padrao_then_nao_apto_mas_seria_apto_com_corte_50(self):
+        assert verdict(50, M) is Verdict.NAO_APTO
+        assert verdict(50, Methodology(M.family_weights, apto_cutoff=50)) is Verdict.APTO
+
     @pytest.mark.parametrize(
         "kwargs",
         [dict(apto_cutoff=10, critico_cutoff=20), dict(apto_cutoff=101), dict(min_families=0), dict(min_families=4)],

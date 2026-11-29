@@ -25,10 +25,11 @@ def test_given_municipios_when_avalia_then_melhor_em_tudo_fica_no_topo_e_apto():
     recs = to_records(a, uf_percentiles(a))
     assert [r["id"] for r in recs] == ["1", "3", "2", "4"]
     assert recs[0]["v"] == "apto" and recs[0]["puf"] == 75.0
+    assert recs[1]["v"] == "nao_apto" and 50 <= recs[1]["idx"] < 70  # acima da mediana, abaixo da barra 70
     assert recs[2]["v"] == "critico"
     assert recs[3]["v"] == "sem_dados" and recs[3]["idx"] is None
     resumo = summarize(a)
-    assert resumo["BR"] == {"apto": 2, "critico": 1, "sem_dados": 1}
+    assert resumo["BR"] == {"apto": 1, "nao_apto": 1, "critico": 1, "sem_dados": 1}
     assert resumo["MG"] == {"apto": 1, "critico": 1}
 
 

@@ -43,7 +43,7 @@ INDICATORS: tuple[IndicatorSpec, ...] = (
 
 DEFAULT_METHODOLOGY = Methodology(
     family_weights={EDUCACAO: 0.4, SANEAMENTO: 0.4, FISCAL: 0.2},
-    apto_cutoff=50.0,
+    apto_cutoff=70.0,  # barra alta: escolha do projeto (a proposta não fixa corte)
     critico_cutoff=20.0,
     min_families=2,
 )

@@ -1,12 +1,12 @@
 {
- "gerado_em": "2026-11-28",
+ "gerado_em": "2026-11-29",
  "metodologia": {
   "family_weights": {
    "educacao": 0.4,
    "saneamento": 0.4,
    "fiscal": 0.2
   },
-  "apto_cutoff": 50.0,
+  "apto_cutoff": 70.0,
   "critico_cutoff": 20.0,
   "min_families": 2
  },
@@ -77,19 +77,17 @@
  },
  "resumo": {
   "AC": {
-   "nao_apto": 13,
-   "critico": 8,
-   "apto": 1
+   "nao_apto": 14,
+   "critico": 8
   },
   "AL": {
-   "apto": 34,
-   "nao_apto": 66,
+   "nao_apto": 93,
+   "apto": 7,
    "critico": 2
   },
   "AM": {
    "critico": 32,
-   "nao_apto": 29,
-   "apto": 1
+   "nao_apto": 30
   },
   "AP": {
    "nao_apto": 5,
@@ -97,127 +95,122 @@
    "sem_dados": 1
   },
   "BA": {
-   "apto": 53,
-   "nao_apto": 331,
-   "critico": 33
+   "nao_apto": 380,
+   "critico": 33,
+   "apto": 4
   },
   "BR": {
    "critico": 309,
-   "nao_apto": 2324,
-   "apto": 2911,
-   "sem_dados": 27
+   "nao_apto": 4272,
+   "sem_dados": 27,
+   "apto": 963
   },
   "CE": {
-   "nao_apto": 55,
-   "apto": 129
+   "nao_apto": 162,
+   "apto": 22
   },
   "DF": {
    "sem_dados": 1
   },
   "ES": {
-   "apto": 69,
-   "nao_apto": 9
+   "nao_apto": 56,
+   "apto": 22
   },
   "GO": {
-   "apto": 152,
-   "nao_apto": 90,
+   "nao_apto": 210,
    "sem_dados": 3,
+   "apto": 32,
    "critico": 1
   },
   "MA": {
-   "apto": 13,
-   "nao_apto": 160,
+   "nao_apto": 173,
    "critico": 44
   },
   "MG": {
-   "apto": 614,
-   "nao_apto": 230,
+   "nao_apto": 650,
    "sem_dados": 6,
+   "apto": 194,
    "critico": 3
   },
   "MS": {
-   "apto": 32,
-   "nao_apto": 46,
+   "nao_apto": 73,
+   "apto": 5,
    "critico": 1
   },
   "MT": {
    "sem_dados": 6,
-   "apto": 50,
-   "nao_apto": 84,
+   "nao_apto": 131,
+   "apto": 3,
    "critico": 2
   },
   "PA": {
    "critico": 59,
-   "nao_apto": 78,
-   "apto": 7
+   "nao_apto": 85
   },
   "PB": {
-   "apto": 50,
-   "nao_apto": 155,
+   "nao_apto": 199,
    "critico": 16,
+   "apto": 6,
    "sem_dados": 2
   },
   "PE": {
-   "nao_apto": 138,
-   "apto": 42,
+   "nao_apto": 178,
    "critico": 4,
+   "apto": 2,
    "sem_dados": 1
   },
   "PI": {
-   "nao_apto": 153,
-   "apto": 48,
+   "nao_apto": 195,
+   "apto": 6,
    "critico": 23
   },
   "PR": {
-   "apto": 336,
-   "nao_apto": 61,
+   "nao_apto": 271,
+   "apto": 126,
    "sem_dados": 2
   },
   "RJ": {
-   "apto": 50,
-   "nao_apto": 41,
+   "nao_apto": 81,
+   "apto": 10,
    "critico": 1
   },
   "RN": {
-   "apto": 18,
-   "nao_apto": 129,
-   "critico": 20
+   "nao_apto": 144,
+   "critico": 20,
+   "apto": 3
   },
   "RO": {
    "critico": 6,
-   "nao_apto": 38,
-   "apto": 8
+   "nao_apto": 46
   },
   "RR": {
    "critico": 7,
-   "apto": 1,
-   "nao_apto": 7
+   "nao_apto": 8
   },
   "RS": {
-   "nao_apto": 150,
-   "apto": 343,
+   "nao_apto": 392,
+   "apto": 101,
    "critico": 2,
    "sem_dados": 2
   },
   "SC": {
-   "apto": 223,
-   "nao_apto": 68,
+   "nao_apto": 238,
+   "apto": 53,
    "critico": 1,
    "sem_dados": 3
   },
   "SE": {
-   "nao_apto": 61,
-   "apto": 6,
+   "nao_apto": 67,
    "critico": 8
   },
   "SP": {
-   "apto": 622,
-   "nao_apto": 23
+   "apto": 366,
+   "nao_apto": 279
   },
   "TO": {
-   "nao_apto": 104,
-   "apto": 9,
-   "critico": 26
+   "nao_apto": 112,
+   "critico": 26,
+   "apto": 1
   }
  },
  "cobertura": {

@@ -27,7 +27,7 @@ Em 24/11/2026, Renan Santos apresentou ao governador eleito de MG, Cleitinho Aze
 
 1. Cada indicador vira um **percentil nacional** (0–100; empates recebem a posição média).
 2. A **nota da família** é a média dos percentis presentes. O **Índice LRG** é a média ponderada das famílias presentes, com os pesos renormalizados. É preciso ter dados de pelo menos 2 famílias.
-3. **Veredito:** `apto` se o índice for ≥ 50; `não apto` se ficar entre 20 e 50; `crítico` (o equivalente à “Tutela Gerencial”) se for < 20. Com dados insuficientes, o município fica como `sem dados`. O corte de “apto” pode ser ajustado no site.
+3. **Veredito:** `apto` se o índice for ≥ 70; `não apto` se ficar entre 20 e 70; `crítico` (o equivalente à “Tutela Gerencial”) se for < 20. Com dados insuficientes, o município fica como `sem dados`. O corte de “apto” pode ser ajustado no site. O padrão de **70** é uma escolha deste projeto, uma barra alta de propósito. Continua sendo interpretação: o Livro Amarelo (cap. IV, p. 17–18) não define nenhum corte numérico.
 
 Os parâmetros estão em [`src/lrg/domain/indicators.py`](src/lrg/domain/indicators.py) (`DEFAULT_METHODOLOGY`).
 

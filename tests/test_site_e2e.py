@@ -60,6 +60,7 @@ def test_given_site_when_abre_then_mg_e_inicial_mas_sem_destaque_no_dropdown(pag
     page.wait_for_selector("#map[data-uf='MG']")
     options = page.locator("#uf option").all_inner_texts()
     assert page.locator("#uf").input_value() == "MG"
+    assert page.locator("#cut").input_value() == "70" and page.locator("#cutv").inner_text() == "70"
     assert options[0].startswith("Brasil") and len(options) == 28
     assert "Minas Gerais" in options and not any("destaque" in o.lower() for o in options)
     assert options[1:] == sorted(options[1:], key=_sem_acento)
