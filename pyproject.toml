@@ -1,0 +1,24 @@
+[project]
+name = "lei-responsabilidade-gerencial"
+version = "0.1.0"
+description = "Painel aberto com IDEB, saneamento e CAPAG de todos os municípios, inspirado na proposta da Lei de Responsabilidade Gerencial"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["pandas>=2.2", "openpyxl>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "hypothesis>=6.122", "coverage>=7.6", "radon>=6.0", "playwright>=1.48"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["src/lrg"]
+omit = ["src/lrg/__main__.py", "src/lrg/adapters/fetch.py"]

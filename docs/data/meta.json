@@ -1,0 +1,231 @@
+{
+ "gerado_em": "2026-11-28",
+ "metodologia": {
+  "family_weights": {
+   "educacao": 0.4,
+   "saneamento": 0.4,
+   "fiscal": 0.2
+  },
+  "apto_cutoff": 50.0,
+  "critico_cutoff": 20.0,
+  "min_families": 2
+ },
+ "familias": {
+  "educacao": "Educação (IDEB)",
+  "saneamento": "Saneamento",
+  "fiscal": "Eficiência fiscal (CAPAG)"
+ },
+ "indicadores": [
+  {
+   "key": "ideb_ai",
+   "family": "educacao",
+   "label": "IDEB anos iniciais (rede municipal)",
+   "unit": "nota 0–10",
+   "source": "INEP – Resultados do IDEB por município",
+   "source_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+   "year": "2023",
+   "higher_is_better": true
+  },
+  {
+   "key": "ideb_af",
+   "family": "educacao",
+   "label": "IDEB anos finais (rede municipal)",
+   "unit": "nota 0–10",
+   "source": "INEP – Resultados do IDEB por município",
+   "source_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados",
+   "year": "2023",
+   "higher_is_better": true
+  },
+  {
+   "key": "agua",
+   "family": "saneamento",
+   "label": "Domicílios abastecidos pela rede geral de água",
+   "unit": "%",
+   "source": "IBGE – Censo 2022, Tabela SIDRA 6803",
+   "source_url": "https://sidra.ibge.gov.br/tabela/6803",
+   "year": "2022",
+   "higher_is_better": true
+  },
+  {
+   "key": "esgoto",
+   "family": "saneamento",
+   "label": "Domicílios ligados à rede geral de esgoto ou pluvial",
+   "unit": "%",
+   "source": "IBGE – Censo 2022, Tabela SIDRA 6805",
+   "source_url": "https://sidra.ibge.gov.br/tabela/6805",
+   "year": "2022",
+   "higher_is_better": true
+  },
+  {
+   "key": "capag",
+   "family": "fiscal",
+   "label": "Capacidade de Pagamento (CAPAG)",
+   "unit": "nota A+ a D (0–100)",
+   "source": "Tesouro Nacional – CAPAG Municípios (prévia, posição 01/09/2026)",
+   "source_url": "https://www.tesourotransparente.gov.br/ckan/dataset/capag-municipios",
+   "year": "ano-base 2025",
+   "higher_is_better": true
+  }
+ ],
+ "capag_escala": {
+  "A+": 100.0,
+  "A": 80.0,
+  "B+": 60.0,
+  "B": 40.0,
+  "C": 20.0,
+  "D": 0.0
+ },
+ "resumo": {
+  "AC": {
+   "nao_apto": 13,
+   "critico": 8,
+   "apto": 1
+  },
+  "AL": {
+   "apto": 34,
+   "nao_apto": 66,
+   "critico": 2
+  },
+  "AM": {
+   "critico": 32,
+   "nao_apto": 29,
+   "apto": 1
+  },
+  "AP": {
+   "nao_apto": 5,
+   "critico": 10,
+   "sem_dados": 1
+  },
+  "BA": {
+   "apto": 53,
+   "nao_apto": 331,
+   "critico": 33
+  },
+  "BR": {
+   "critico": 309,
+   "nao_apto": 2324,
+   "apto": 2911,
+   "sem_dados": 27
+  },
+  "CE": {
+   "nao_apto": 55,
+   "apto": 129
+  },
+  "DF": {
+   "sem_dados": 1
+  },
+  "ES": {
+   "apto": 69,
+   "nao_apto": 9
+  },
+  "GO": {
+   "apto": 152,
+   "nao_apto": 90,
+   "sem_dados": 3,
+   "critico": 1
+  },
+  "MA": {
+   "apto": 13,
+   "nao_apto": 160,
+   "critico": 44
+  },
+  "MG": {
+   "apto": 614,
+   "nao_apto": 230,
+   "sem_dados": 6,
+   "critico": 3
+  },
+  "MS": {
+   "apto": 32,
+   "nao_apto": 46,
+   "critico": 1
+  },
+  "MT": {
+   "sem_dados": 6,
+   "apto": 50,
+   "nao_apto": 84,
+   "critico": 2
+  },
+  "PA": {
+   "critico": 59,
+   "nao_apto": 78,
+   "apto": 7
+  },
+  "PB": {
+   "apto": 50,
+   "nao_apto": 155,
+   "critico": 16,
+   "sem_dados": 2
+  },
+  "PE": {
+   "nao_apto": 138,
+   "apto": 42,
+   "critico": 4,
+   "sem_dados": 1
+  },
+  "PI": {
+   "nao_apto": 153,
+   "apto": 48,
+   "critico": 23
+  },
+  "PR": {
+   "apto": 336,
+   "nao_apto": 61,
+   "sem_dados": 2
+  },
+  "RJ": {
+   "apto": 50,
+   "nao_apto": 41,
+   "critico": 1
+  },
+  "RN": {
+   "apto": 18,
+   "nao_apto": 129,
+   "critico": 20
+  },
+  "RO": {
+   "critico": 6,
+   "nao_apto": 38,
+   "apto": 8
+  },
+  "RR": {
+   "critico": 7,
+   "apto": 1,
+   "nao_apto": 7
+  },
+  "RS": {
+   "nao_apto": 150,
+   "apto": 343,
+   "critico": 2,
+   "sem_dados": 2
+  },
+  "SC": {
+   "apto": 223,
+   "nao_apto": 68,
+   "critico": 1,
+   "sem_dados": 3
+  },
+  "SE": {
+   "nao_apto": 61,
+   "apto": 6,
+   "critico": 8
+  },
+  "SP": {
+   "apto": 622,
+   "nao_apto": 23
+  },
+  "TO": {
+   "nao_apto": 104,
+   "apto": 9,
+   "critico": 26
+  }
+ },
+ "cobertura": {
+  "ideb_ai": 5241,
+  "ideb_af": 3195,
+  "agua": 5562,
+  "esgoto": 5545,
+  "capag": 4971
+ },
+ "total": 5571
+}

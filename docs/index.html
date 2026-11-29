@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Lei de Responsabilidade Gerencial – municípios do Brasil</title>
+<meta name="description" content="Ferramenta cívica e aberta: IDEB, saneamento e CAPAG de todos os municípios do Brasil, com um índice inspirado na proposta da Lei de Responsabilidade Gerencial.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Painel da Lei de Responsabilidade Gerencial</h1>
+    <p class="lede">Como cada município brasileiro se sai em educação, saneamento e saúde fiscal, com dados oficiais abertos.
+      Uma <strong>interpretação independente</strong> da proposta de “Marco Gerencial Nacional” do
+      <a href="https://www.renanpresidente.com.br/plano-de-governo-missao-2026.pdf" target="_blank" rel="noopener">Livro Amarelo (Missão, 2026)</a>.
+      <a href="metodologia.html">Veja a metodologia e as fontes</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Filtros">
+    <label>Recorte
+      <select id="uf"></select>
+    </label>
+    <label class="grow">Buscar município
+      <input id="q" type="search" placeholder="ex.: Montes Claros" autocomplete="off">
+    </label>
+    <label>Veredito
+      <select id="vf">
+        <option value="">Todos</option>
+        <option value="apto">Apto</option>
+        <option value="nao_apto">Não apto</option>
+        <option value="critico">Crítico (tutela)</option>
+        <option value="sem_dados">Sem dados suficientes</option>
+      </select>
+    </label>
+    <label>Corte para “apto”: <output id="cutv">50</output>
+      <input id="cut" type="range" min="20" max="90" step="5" value="50">
+    </label>
+  </section>
+
+  <section id="cards" class="cards" aria-live="polite"></section>
+
+  <section class="grid">
+    <div id="mapbox" class="panel">
+      <div id="map" role="img" aria-label="Mapa dos municípios por veredito"></div>
+      <p id="mapnote" class="note"></p>
+      <ul class="legend">
+        <li><i class="dot apto"></i>Apto</li><li><i class="dot nao_apto"></i>Não apto</li>
+        <li><i class="dot critico"></i>Crítico</li><li><i class="dot sem_dados"></i>Sem dados</li>
+      </ul>
+    </div>
+    <aside id="detail" class="panel detail"><p class="note">Clique em um município da tabela ou do mapa para ver o detalhe.</p></aside>
+  </section>
+
+  <section class="panel">
+    <div class="tablehead"><h2 id="ttitle">Ranking</h2><span id="tcount" class="note"></span></div>
+    <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="n">Município</th><th data-k="uf">UF</th>
+        <th data-k="idx" class="num">Índice LRG</th><th data-k="puf" class="num">Pct. UF</th><th data-k="pbr" class="num">Pct. BR</th>
+        <th data-k="ideb_ai" class="num">IDEB AI</th><th data-k="ideb_af" class="num">IDEB AF</th>
+        <th data-k="agua" class="num">Água %</th><th data-k="esgoto" class="num">Esgoto %</th><th data-k="capag" class="num">CAPAG</th>
+        <th data-k="v">Veredito</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <button id="more" class="more">Mostrar mais</button>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Projeto aberto (licença MIT) mantido por <a href="https://pythonbyte.github.io" target="_blank" rel="noopener">Pythonbyte</a>.
+  Código e pipeline: <a href="https://github.com/pythonbyte/lei-responsabilidade-gerencial">github.com/pythonbyte/lei-responsabilidade-gerencial</a>.
+  Este painel não é oficial e não tem vínculo com partidos; o veredito é um exercício com dados públicos, não uma decisão legal.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>

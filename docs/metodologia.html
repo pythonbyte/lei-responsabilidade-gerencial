@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologia e fontes – Painel da Lei de Responsabilidade Gerencial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Metodologia e fontes</h1>
+<p class="lede"><a href="./">← Voltar ao painel</a></p></div></header>
+<main class="doc">
+
+<h2>1. O que a proposta diz (texto original)</h2>
+<p>A Lei de Responsabilidade Gerencial (LRG) está no Capítulo IV, “Escolhe a Música”, do
+<a href="https://www.renanpresidente.com.br/plano-de-governo-missao-2026.pdf" target="_blank" rel="noopener">Plano de Governo “O Futuro é Glorioso – Resumo executivo do Livro Amarelo”</a>
+(Missão, 2026; também registrado no <a href="https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/proposta-missao/@@display-file/file/proposta-missao.pdf" target="_blank" rel="noopener">TSE</a>), p. 17–18. Trechos literais:</p>
+<blockquote>“Marco Gerencial Nacional: Instituição de um sistema de metas baseado em três famílias de indicadores: resultados setoriais (IDEB, cobertura vacinal, saneamento, crescimento econômico), integridade de gestão e eficiência fiscal. O sistema permitirá intervenções graduais do poder federal nos municípios que não cumprirem essas metas, evitando o colapso administrativo.”</blockquote>
+<blockquote>“A Escalada de Consequências: […] Municípios com desempenho crítico entrarão em Tutela Gerencial, exigindo dupla assinatura (Prefeito e Comissário) para gastos. Gestores que falharem reiteradamente nas metas de longo prazo estarão sujeitos à Inelegibilidade Superveniente e ao processo de Cassação por Improbidade Gerencial perante os Tribunais de Justiça.”</blockquote>
+<blockquote>“Vínculo com o Financiamento Partidário: O repasse do Fundo Partidário e do Fundo Eleitoral passará a ser calculado com base na qualidade gerencial dos mandatários. […] legendas que sustentarem prefeitos cassados ou com indicadores ‘vermelhos’ sofrerão retenção de recursos.”</blockquote>
+<p>O mesmo documento (p. 14) cita os gastos municipais com shows: “apenas no biênio 2024-2025, municípios gastaram R$ 5,2 bilhões na contratação de shows e eventos”.</p>
+<p><b>Shows e festas.</b> O vínculo direto entre verba para shows e indicadores foi apresentado por Renan Santos ao governador eleito de Minas Gerais, Cleitinho Azevedo, em 24/11/2026:
+“Quer ter mais recursos? Quer fazer uma festa? Primeiro, dá uma escola boa, sobe nos rankings de educação do Ideb, melhora a segurança, aumenta a cobertura de água.”
+(<a href="https://www.correiobraziliense.com.br/politica/2026/11/7544260-cleitinho-pretende-adotar-proposta-de-renan-santos-para-limitar-verbas-a-shows-em-minas.html" target="_blank" rel="noopener">Correio Braziliense</a>;
+<a href="https://www.otempo.com.br/politica/2026/11/26/cleitinho-quer-verba-de-shows-so-para-prefeituras-com-bons-servicos" target="_blank" rel="noopener">O Tempo</a>;
+<a href="https://www.poder360.com.br/poder-brasil/renan-santos-propoe-a-cleitinho-regra-para-gastos-com-shows-em-mg/" target="_blank" rel="noopener">Poder360</a>).
+Segundo O Tempo, ainda “não há prazo, nota mínima nem definição de quem vai medir os resultados”.</p>
+
+<h2>2. O que este painel faz (interpretação do projeto)</h2>
+<p>A proposta <b>não define</b> valores de corte, pesos nem a fórmula das metas. Por isso, tudo abaixo é uma
+<b>interpretação independente e configurável</b>, feita só com dados oficiais abertos. Não é texto de lei nem decisão de nenhum órgão.</p>
+<ol>
+<li><b>Percentil nacional por indicador.</b> Cada indicador vira um percentil de 0 a 100 entre todos os municípios com dado (100 = melhor do país; empates recebem a posição média).</li>
+<li><b>Nota da família.</b> Média dos percentis disponíveis na família.</li>
+<li><b>Índice LRG (0–100).</b> Média ponderada das famílias com dado: Educação 40%, Saneamento 40%, Eficiência fiscal 20%. Se faltar uma família, os pesos das demais são renormalizados. Com menos de 2 famílias, o município fica como “sem dados suficientes”.</li>
+<li><b>Veredito.</b>
+  <ul>
+  <li><span class="badge apto">Apto</span> índice ≥ 50 (na mediana nacional ou acima): cumpriria a meta e estaria liberado para mais verba de eventos.</li>
+  <li><span class="badge nao_apto">Não apto</span> 20 ≤ índice &lt; 50: indicadores abaixo da mediana; a verba para shows ficaria condicionada à melhora.</li>
+  <li><span class="badge critico">Crítico</span> índice &lt; 20: o equivalente ao “desempenho crítico” que, na proposta, levaria à Tutela Gerencial.</li>
+  </ul>
+  O corte de “apto” pode ser alterado no painel (controle deslizante). A inelegibilidade, na proposta, depende de falhas <i>reiteradas</i> em metas de longo prazo; este painel mostra um único retrato e não avalia isso.</li>
+</ol>
+
+<h2>3. Indicadores e fontes</h2>
+<table>
+<tr><th>Família</th><th>Indicador</th><th>Fonte</th><th>Ano</th></tr>
+<tr><td>Educação</td><td>IDEB anos iniciais, rede municipal</td><td><a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados">INEP – divulgação por município</a> (arquivo <code>divulgacao_anos_iniciais_municipios_2023.zip</code>)</td><td>2023</td></tr>
+<tr><td>Educação</td><td>IDEB anos finais, rede municipal</td><td>INEP (arquivo <code>divulgacao_anos_finais_municipios_2023.zip</code>)</td><td>2023</td></tr>
+<tr><td>Saneamento</td><td>% de domicílios com ligação à rede geral de água usada como forma principal</td><td><a href="https://sidra.ibge.gov.br/tabela/6803">IBGE – Censo 2022, tabela 6803</a></td><td>2022</td></tr>
+<tr><td>Saneamento</td><td>% de domicílios com esgoto na rede geral, pluvial ou fossa ligada à rede</td><td><a href="https://sidra.ibge.gov.br/tabela/6805">IBGE – Censo 2022, tabela 6805</a></td><td>2022</td></tr>
+<tr><td>Eficiência fiscal</td><td>CAPAG (A+=100, A=80, B+=60, B=40, C=20, D=0)</td><td><a href="https://www.tesourotransparente.gov.br/ckan/dataset/capag-municipios">Tesouro Nacional – CAPAG Municípios</a>, prévia de 01/09/2026</td><td>ano-base 2025</td></tr>
+<tr><td>Contexto</td><td>População estimada; nomes e UF; malha municipal</td><td>IBGE – estimativas 2025 (tabela 6579), API de localidades e API de malhas</td><td>2025</td></tr>
+</table>
+<p>Usamos a <b>rede municipal</b> do IDEB porque ela é a responsabilidade direta do prefeito. Municípios sem rede municipal num segmento (comum nos anos finais) ficam sem esse dado, e a nota de Educação usa só o outro segmento.</p>
+<div id="cov"></div>
+
+<h2>4. Lacunas conhecidas</h2>
+<ul>
+<li><b>Cobertura vacinal</b> e <b>crescimento econômico</b>, citados na proposta, ainda não entram: não foi possível obter, de forma reprodutível, uma base municipal oficial e atual (o TabNet/DATASUS não respondeu ao nosso pipeline).</li>
+<li><b>Segurança</b>, citada por Renan Santos em 24/11/2026, não entra pelo mesmo motivo (série municipal do Atlas da Violência indisponível via API).</li>
+<li><b>Integridade de gestão</b> não tem indicador oficial padronizado por município.</li>
+<li>O saneamento vem do Censo 2022. É um retrato de 2022, não uma série anual.</li>
+<li>Os gastos com shows por município não estão no painel; não há base nacional padronizada e aberta para isso.</li>
+</ul>
+
+<h2>5. Reproduzir</h2>
+<p>O código é aberto (MIT): <a href="https://github.com/pythonbyte/lei-responsabilidade-gerencial">github.com/pythonbyte/lei-responsabilidade-gerencial</a>. Rode <code>make data</code> para baixar as fontes e regenerar <code>docs/data/</code>.</p>
+</main>
+<script type="module">
+const m = await (await fetch("data/meta.json")).json();
+const lab = Object.fromEntries(m.indicadores.map((s) => [s.key, s.label]));
+document.querySelector("#cov").innerHTML = `<p class="note">Cobertura (municípios com dado, de ${m.total}): ` +
+  Object.entries(m.cobertura).map(([k, v]) => `${lab[k]}: ${v}`).join(" · ") + `. Dados gerados em ${m.gerado_em}.</p>`;
+</script>
+</body>
+</html>
