@@ -5,7 +5,7 @@ const UF_NAMES = { AC:"Acre",AL:"Alagoas",AM:"Amazonas",AP:"Amapá",BA:"Bahia",C
 const COLORS = { apto: "#1f9d55", nao_apto: "#e0a100", critico: "#d64545", sem_dados: "#9aa3ad" };
 const fmt = (x, d = 1) => (x === null || x === undefined ? "–" : x.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }));
 
-const state = { uf: "MG", q: "", vf: "", cut: 70, sort: "idx", dir: -1, limit: 100, sel: null };
+const state = { uf: "BR", q: "", vf: "", cut: 70, sort: "idx", dir: -1, limit: 100, sel: null };
 let ALL = [], META = null, BYID = new Map(), map, layer, mapToken = 0;
 const GEO = new Map();
 

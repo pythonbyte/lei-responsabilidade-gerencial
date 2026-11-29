@@ -56,27 +56,31 @@ def _map_click_opens_detail(page):
     return page.locator("#detail h2").inner_text()
 
 
-def test_given_site_when_abre_then_mg_e_inicial_mas_sem_destaque_no_dropdown(page):
-    page.wait_for_selector("#map[data-uf='MG']")
-    options = page.locator("#uf option").all_inner_texts()
-    assert page.locator("#uf").input_value() == "MG"
+def test_given_link_sem_hash_when_abre_then_brasil_com_mapa_de_todos_os_municipios(page):
+    page.wait_for_selector("#map[data-uf='BR']", timeout=30000)
+    assert page.locator("#uf").input_value() == "BR"
+    assert int(page.locator("#map").get_attribute("data-features")) > 5500
+    assert page.locator("#cards").inner_text().startswith("5.571")
     assert page.locator("#cut").input_value() == "70" and page.locator("#cutv").inner_text() == "70"
+    assert page.errors == []
+
+
+def test_given_dropdown_when_lista_recortes_then_brasil_primeiro_e_ufs_sem_destaque(page):
+    options = page.locator("#uf option").all_inner_texts()
     assert options[0].startswith("Brasil") and len(options) == 28
     assert "Minas Gerais" in options and not any("destaque" in o.lower() for o in options)
     assert options[1:] == sorted(options[1:], key=_sem_acento)
 
 
-def test_given_recorte_brasil_when_seleciona_then_mapa_de_todos_os_municipios(page):
-    page.select_option("#uf", "BR")
-    page.wait_for_selector("#map[data-uf='BR']", timeout=30000)
-    assert int(page.locator("#map").get_attribute("data-features")) > 5500
-    assert page.locator("#mapnote").inner_text().startswith("Malha municipal IBGE simplificada")
+def test_given_mapa_brasil_when_clica_then_detalhe_do_municipio(page):
     assert " – " in _map_click_opens_detail(page)
     assert page.errors == []
 
 
-def test_given_volta_para_uf_when_clica_no_mapa_then_detalhe_do_municipio(page):
-    page.select_option("#uf", "MG")
+def test_given_deep_link_de_uf_when_abre_then_respeita_uf_e_clique_no_mapa(page):
+    page.goto("about:blank")
+    page.goto(page.base + "#uf=MG", wait_until="networkidle")
     page.wait_for_selector("#map[data-uf='MG']")
+    assert page.locator("#uf").input_value() == "MG"
     assert _map_click_opens_detail(page).endswith("– MG")
     assert page.errors == []

@@ -1,6 +1,6 @@
 # Painel da Lei de Responsabilidade Gerencial
 
-Ferramenta cívica e aberta que mostra como **todos os 5.571 municípios do Brasil** se saem em educação (IDEB), saneamento (água e esgoto) e saúde fiscal (CAPAG). Minas Gerais é a visão padrão. O painel junta esses dados num **Índice LRG**, inspirado na proposta da *Lei de Responsabilidade Gerencial*.
+Ferramenta cívica e aberta que mostra como **todos os 5.571 municípios do Brasil** se saem em educação (IDEB), saneamento (água e esgoto) e saúde fiscal (CAPAG). A visão inicial é o mapa do Brasil; links como `#uf=MG` abrem direto numa UF. O painel junta esses dados num **Índice LRG**, inspirado na proposta da *Lei de Responsabilidade Gerencial*.
 
 **Site:** https://pythonbyte.github.io/lei-responsabilidade-gerencial/
 **Metodologia:** [`docs/metodologia.html`](docs/metodologia.html)

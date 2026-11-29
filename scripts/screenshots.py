@@ -6,6 +6,7 @@ import sys
 from playwright.async_api import async_playwright
 
 PAGES = [
+    ("00-inicio-brasil.png", "", "BR"),
     ("01-ranking-mg.png", "#uf=MG", "MG"),
     ("02-detalhe-montes-claros.png", "#uf=MG&m=3143302", "MG"),
     ("03-brasil-belo-horizonte.png", "#uf=BR&m=3106200", "BR"),
